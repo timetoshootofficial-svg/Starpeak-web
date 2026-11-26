@@ -4,6 +4,7 @@ import { resolveFilms } from '@/lib/server/films'
 import { FilmCard } from '@/components/FilmCard'
 import { FlowArrow } from '@/components/FlowArrow'
 import { Reveal } from '@/components/Reveal'
+import { RunningCounter } from '@/components/RunningCounter'
 
 function TrendUp() {
   return (
@@ -54,9 +55,12 @@ function LeadsCard() {
         <TrendUp />
       </span>
       <p className="eyebrow text-espresso/70">{leads.label}</p>
-      <p className="font-display text-[44px] font-semibold leading-none tracking-[-0.03em]">{leads.value}</p>
+      <p className="font-display text-[56px] font-semibold leading-none tracking-[-0.03em]">
+        <RunningCounter max={leads.counterMax} stepMs={leads.counterStepMs} />
+        <span className="sr-only">Leads keep coming in</span>
+      </p>
       <p className="text-[15px] text-espresso/85">{leads.detail}</p>
-      <p className="text-xs text-espresso/70">{leads.period}</p>
+      {leads.period && <p className="text-xs text-espresso/70">{leads.period}</p>}
     </div>
   )
 }

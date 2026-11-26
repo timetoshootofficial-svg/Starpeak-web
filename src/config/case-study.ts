@@ -40,9 +40,13 @@ export const CASE_STUDY = {
 
   leads: {
     label: 'Leads',
-    value: '[Leads]',
+    /** The number keeps counting 1 → counterMax, then starts again from 1. */
+    counterMax: 50,
+    /** Milliseconds between numbers (700 = slow and steady). */
+    counterStepMs: 700,
     detail: 'enquiries from this film',
-    period: '[Time period, e.g. in 30 days]',
+    /** Optional, e.g. 'in 30 days'. Leave empty to hide. */
+    period: '',
   },
 
   /** Kept on purpose: results depend on many factors and are not guaranteed. */
