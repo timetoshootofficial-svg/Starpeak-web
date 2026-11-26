@@ -71,13 +71,26 @@
 .film-wall:hover .film-track,
 .film-wall:focus-within .film-track { animation-play-state: paused; }
 @keyframes film-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@keyframes film-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 
-/* Selected Work reels wall: columns alternate up and down. */
-.reel-track { animation: film-up 80s linear infinite; }
-.reel-track.reel-down { animation-name: film-down; }
-.film-wall:hover .reel-track,
-.film-wall:focus-within .reel-track { animation-play-state: paused; }
+/* Case study flow: dashed arrows that keep moving toward the next step. */
+.flow-line { stroke-dasharray: 4 7; animation: flow-dash 0.9s linear infinite; }
+@keyframes flow-dash { to { stroke-dashoffset: -22; } }
+
+/* Steps fade in one after another when the case study scrolls into view. */
+.reveal .reveal-step { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible .reveal-step { opacity: 1; transform: none; }
+.reveal.is-visible .reveal-step:nth-child(2) { transition-delay: .15s; }
+.reveal.is-visible .reveal-step:nth-child(3) { transition-delay: .3s; }
+.reveal.is-visible .reveal-step:nth-child(4) { transition-delay: .45s; }
+.reveal.is-visible .reveal-step:nth-child(5) { transition-delay: .6s; }
+
+/* Soft pulse on the leads icon. */
+.lead-pulse { animation: lead-pulse 2.4s ease-out infinite; }
+@keyframes lead-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(46 12 1 / 0.35); }
+  70% { box-shadow: 0 0 0 14px rgb(46 12 1 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(46 12 1 / 0); }
+}
 
 /* Placeholder poster tones, built only from the two brand colours. */
 .tone-1 { background: radial-gradient(ellipse 70% 90% at 28% 30%, rgb(251 244 233 / 0.24), rgb(251 244 233 / 0.03) 70%), var(--color-espresso); }
@@ -87,5 +100,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .film-track, .reel-track { animation: none; }
+  .film-track, .flow-line, .lead-pulse { animation: none; }
+  .flow-dot { display: none; }
+  .reveal .reveal-step { opacity: 1; transform: none; transition: none; }
 }

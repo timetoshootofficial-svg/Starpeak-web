@@ -57,30 +57,3 @@ export const HERO_FILMS: Film[] = [
   { id: 'clip-07', title: '[Clip 07]', category: 'Education', description: '', placeholder: true },
   { id: 'clip-08', title: '[Clip 08]', category: 'Festival Offer', description: '', placeholder: true },
 ]
-
-/**
- * "Selected Work" reels wall: 9:16 vertical films in columns that scroll
- * up and down. Add as many as you like (8–12 looks best). YouTube Shorts and
- * vertical Vimeo links both work — paste them into `videoUrl`.
- */
-const reelPlaceholder = (n: number, category: string): Film => ({
-  id: `reel-${String(n).padStart(2, '0')}`,
-  title: `[Reel ${String(n).padStart(2, '0')}]`,
-  category,
-  description: '',
-  aspect: 'portrait',
-  placeholder: true,
-})
-
-export const SELECTED_WORK: Film[] = [
-  reelPlaceholder(1, 'Jewellery'),
-  reelPlaceholder(2, 'Restaurant'),
-  reelPlaceholder(3, 'Real Estate'),
-  reelPlaceholder(4, 'Fashion'),
-  reelPlaceholder(5, 'Skincare'),
-  reelPlaceholder(6, 'Automobile'),
-  reelPlaceholder(7, 'Education'),
-  reelPlaceholder(8, 'Festival Offer'),
-  reelPlaceholder(9, 'Bakery'),
-  reelPlaceholder(10, 'Fitness'),
-]
