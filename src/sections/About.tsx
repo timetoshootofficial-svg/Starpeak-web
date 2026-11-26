@@ -7,7 +7,7 @@ export function About() {
         <h2 id="about-title" className="eyebrow text-espresso/70 lg:w-60 lg:shrink-0">About {SITE.shortName}</h2>
         <div className="flex flex-col gap-7">
           <p className="font-display text-[clamp(26px,2.8vw,38px)] font-semibold leading-[1.25] tracking-[-0.03em]">
-            {SITE.name} is an AI advertising film studio built on brand storytelling.
+            {SITE.name} is an AI advertising agency built on brand storytelling.
           </p>
           <p className="max-w-[620px] text-[17px] text-espresso/80">
             We understand your brand, develop the idea, write the story, and bring it to life with AI: cinematic ads

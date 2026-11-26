@@ -22,7 +22,7 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
   }
 }
 
-export async function notifyStudio(subject: string, text: string): Promise<void> {
+export async function notifyTeam(subject: string, text: string): Promise<void> {
   const e = env()
-  if (e.studioNotifyEmail) await sendEmail(e.studioNotifyEmail, subject, text)
+  if (e.teamNotifyEmail) await sendEmail(e.teamNotifyEmail, subject, text)
 }

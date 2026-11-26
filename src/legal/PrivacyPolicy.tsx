@@ -13,7 +13,7 @@ export function PrivacyPolicy() {
       <h2>1. Who we are</h2>
       <p>
         This website is operated by {SITE.legal.entityName} (trading as {SITE.name}), an AI
-        advertising film studio based in India. Our registered address is {SITE.legal.address}. In
+        advertising agency based in India. Our registered address is {SITE.legal.address}. In
         this policy, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; refer to {SITE.name}.
       </p>
 

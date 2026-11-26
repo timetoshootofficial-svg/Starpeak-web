@@ -84,7 +84,7 @@ describe('project payment plan (50% advance, balance after delivery)', () => {
   it('asks for nothing while the project is in production', () => {
     expect(paymentPlan(row({ status: 'in_production', advance_paid_at: '2026-11-26' }))?.due).toBeNull()
   })
-  it('asks for the balance only after the studio marks final delivery', () => {
+  it('asks for the balance only after the team marks final delivery', () => {
     expect(paymentPlan(row({ status: 'awaiting_balance', advance_paid_at: '2026-11-26' }))?.due).toEqual({
       stage: 'balance',
       amountInr: 17500,

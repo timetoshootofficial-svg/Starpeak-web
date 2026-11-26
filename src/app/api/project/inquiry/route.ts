@@ -3,11 +3,11 @@ import { databaseConfigured } from '@/lib/server/env'
 import { error, handle, json, readJson, sameOrigin } from '@/lib/server/http'
 import { db } from '@/lib/server/supabase'
 import { newReference } from '@/lib/server/reference'
-import { notifyStudio } from '@/lib/server/email'
+import { notifyTeam } from '@/lib/server/email'
 
 /**
  * POST /api/project/inquiry — stores a project inquiry. This is NOT a booking:
- * the studio follows up, agrees scope in writing, then creates a project booking.
+ * the team follows up, agrees scope in writing, then creates a project booking.
  */
 export const POST = handle(async (request) => {
   if (!sameOrigin(request)) return error('Forbidden.', 403)
@@ -36,7 +36,7 @@ export const POST = handle(async (request) => {
   })
   if (insErr) throw insErr
 
-  await notifyStudio(
+  await notifyTeam(
     `New project inquiry — ${input.companyName} (${reference})`,
     [
       `Reference: ${reference}`,

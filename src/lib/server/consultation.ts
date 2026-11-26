@@ -2,7 +2,7 @@ import { CONSULTATION } from '@/shared/config/consultation'
 import { formatDateLong, formatTime12h } from '@/shared/slots'
 import { db, UNIQUE_VIOLATION } from './supabase'
 import { fetchPayment, isSuccessfulPayment } from './razorpay'
-import { notifyStudio, sendEmail } from './email'
+import { notifyTeam, sendEmail } from './email'
 
 export const CONSULTATION_FEE_PAISE = CONSULTATION.feeInr * 100
 
@@ -103,7 +103,7 @@ export async function confirmConsultationPayment(orderId: string, paymentId: str
 
   if (error?.code === UNIQUE_VIOLATION) {
     // The hold expired and someone else booked this slot meanwhile. Keep the
-    // payment on record and flag the booking so the studio can reschedule.
+    // payment on record and flag the booking so the team can reschedule.
     ;({ data: updated, error } = await db()
       .from('consultation_bookings')
       .update({ ...paidFields, status: 'needs_attention' })
@@ -127,7 +127,7 @@ export async function confirmConsultationPayment(orderId: string, paymentId: str
     await db().from('consultation_bookings').update({ confirmation_email_sent_at: sentAt }).eq('id', row.id)
     row.confirmation_email_sent_at = sentAt
   }
-  await notifyStudio(
+  await notifyTeam(
     `${row.status === 'confirmed' ? 'New consultation' : 'ACTION NEEDED: consultation slot conflict'} — ${row.booking_reference}`,
     [
       `Reference: ${row.booking_reference}`,

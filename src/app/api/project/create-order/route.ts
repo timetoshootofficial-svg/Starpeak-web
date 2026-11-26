@@ -8,7 +8,7 @@ import { bookingByReference, openPayment, paymentPlan } from '@/lib/server/proje
 /**
  * POST /api/project/create-order  { reference, acceptedTerms: true }
  * Creates a Razorpay order for whatever is due now: the 50% advance (for a
- * new project) or the balance (after the studio marks final delivery done).
+ * new project) or the balance (after the team marks final delivery done).
  * The amount comes from the database row and the packages config only.
  */
 export const POST = handle(async (request) => {

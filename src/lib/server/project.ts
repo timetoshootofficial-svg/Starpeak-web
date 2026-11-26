@@ -2,7 +2,7 @@ import { PACKAGES, formatInr } from '@/shared/config/packages'
 import { splitPayment } from '@/shared/config/payment-terms'
 import { db, UNIQUE_VIOLATION } from './supabase'
 import { fetchPayment, isSuccessfulPayment } from './razorpay'
-import { notifyStudio, sendEmail } from './email'
+import { notifyTeam, sendEmail } from './email'
 import { PaymentNotVerified } from './consultation'
 
 export type ProjectStatus = 'awaiting_advance' | 'in_production' | 'awaiting_balance' | 'completed' | 'cancelled' | 'refunded'
@@ -111,7 +111,7 @@ export async function confirmProjectPayment(
     .maybeSingle()
   if (markErr?.code === UNIQUE_VIOLATION) {
     // This stage was already paid through another order. Keep a record and flag it.
-    await notifyStudio(
+    await notifyTeam(
       `ACTION NEEDED: duplicate ${payment.stage} payment`,
       `Order ${orderId} / payment ${paymentId} was paid, but this project's ${payment.stage} was already paid. Please review and refund the duplicate in Razorpay.`,
     )
@@ -147,7 +147,7 @@ export async function confirmProjectPayment(
         : 'Your project is now fully paid. Thank you for working with us.',
     ].join('\n'),
   )
-  await notifyStudio(
+  await notifyTeam(
     `Project ${what} received — ${booking.project_reference}`,
     `${booking.client_name} (${booking.company_name}) paid the ${what} of ${paid} for ${booking.package_name}.`,
   )

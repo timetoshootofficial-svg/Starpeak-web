@@ -15,7 +15,7 @@ export function Footer() {
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex max-w-[340px] flex-col gap-4">
             <img src="/brand/logo-cream.png" alt={SITE.name} width={245} height={44} className="h-11 w-auto self-start" loading="lazy" />
-            <p className="text-sm text-cream/70">An AI advertising film studio creating cinematic ad films for brands.</p>
+            <p className="text-sm text-cream/70">An AI advertising agency creating cinematic ad films for brands.</p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-18 gap-y-10 text-sm">
             <ul className="flex flex-col gap-3">

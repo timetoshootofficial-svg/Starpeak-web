@@ -12,7 +12,7 @@ export interface ServerEnv {
   razorpayWebhookSecret: string
   resendApiKey: string
   emailFrom: string
-  studioNotifyEmail: string
+  teamNotifyEmail: string
   siteUrl: string
 }
 
@@ -29,7 +29,7 @@ export function env(): ServerEnv {
     razorpayWebhookSecret: read('RAZORPAY_WEBHOOK_SECRET'),
     resendApiKey: read('RESEND_API_KEY'),
     emailFrom: read('EMAIL_FROM'),
-    studioNotifyEmail: read('STUDIO_NOTIFY_EMAIL'),
+    teamNotifyEmail: read('TEAM_NOTIFY_EMAIL'),
     siteUrl: read('SITE_URL').replace(/\/$/, ''),
   }
 }

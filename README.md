@@ -1,6 +1,6 @@
 # STARPEAK Media — website
 
-Website for STARPEAK Media, an AI advertising film studio. It includes the homepage, film packages, ₹99 paid consultation booking, project inquiries, private project payment links, and the legal pages.
+Website for STARPEAK Media, an AI advertising agency. It includes the homepage, film packages, ₹99 paid consultation booking, project inquiries, private project payment links, and the legal pages.
 
 **Stack:** Next.js 16 (App Router) + React + TypeScript + Tailwind CSS · Next.js route handlers in `src/app/api` (backend) · Supabase Postgres (database) · Razorpay (payments) · Resend (optional email) · hosted on Vercel.
 
@@ -80,7 +80,7 @@ How payments are protected:
 
 ## Optional: email confirmations (Resend)
 
-Create a [Resend](https://resend.com) account, verify your domain, then set `RESEND_API_KEY`, `EMAIL_FROM` (for example `STARPEAK Media <hello@your-domain.com>`) and `STUDIO_NOTIFY_EMAIL` (your inbox for new bookings and inquiries). Without these, everything still works and booking references are shown on screen.
+Create a [Resend](https://resend.com) account, verify your domain, then set `RESEND_API_KEY`, `EMAIL_FROM` (for example `STARPEAK Media <hello@your-domain.com>`) and `TEAM_NOTIFY_EMAIL` (your inbox for new bookings and inquiries). Without these, everything still works and booking references are shown on screen.
 
 ---
 

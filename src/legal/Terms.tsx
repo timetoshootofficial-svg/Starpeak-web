@@ -21,7 +21,7 @@ export function Terms() {
       <h2>1. About us</h2>
       <p>
         This website is operated by {SITE.legal.entityName} (trading as {SITE.name}), an AI
-        advertising film studio with its registered address at {SITE.legal.address}. &quot;We&quot;,
+        advertising agency with its registered address at {SITE.legal.address}. &quot;We&quot;,
         &quot;us&quot; and &quot;our&quot; refer to {SITE.name}; &quot;you&quot; and &quot;the
         client&quot; refer to the person or business using our website or services.
       </p>

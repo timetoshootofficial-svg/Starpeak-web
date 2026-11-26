@@ -101,14 +101,14 @@ create unique index if not exists consultation_bookings_active_slot
 create index if not exists consultation_bookings_date_idx on public.consultation_bookings (consultation_date);
 
 -- ---------------------------------------------------------------------------
--- Project bookings (created by the studio after scope is agreed in writing)
+-- Project bookings (created by the team after scope is agreed in writing)
 --
 -- Payment terms: 50% advance to start, 50% balance after final delivery.
 -- Status flow:
 --   awaiting_advance → (advance paid) in_production
---   in_production    → (studio, after final delivery) awaiting_balance
+--   in_production    → (team, after final delivery) awaiting_balance
 --   awaiting_balance → (balance paid) completed
---   cancelled / refunded are set by the studio.
+--   cancelled / refunded are set by the team.
 -- ---------------------------------------------------------------------------
 create table if not exists public.project_bookings (
   id                  uuid primary key default gen_random_uuid(),
@@ -126,7 +126,7 @@ create table if not exists public.project_bookings (
                         check (status in ('awaiting_advance', 'in_production', 'awaiting_balance', 'completed', 'cancelled', 'refunded')),
   terms_accepted_at   timestamptz,
   advance_paid_at     timestamptz,
-  -- Set by the studio when work begins (brand discovery, scripting, a visit or production).
+  -- Set by the team when work begins (brand discovery, scripting, a visit or production).
   -- Before this, the advance is fully refundable on request; after it, non-refundable.
   work_started_at     timestamptz,
   balance_paid_at     timestamptz,

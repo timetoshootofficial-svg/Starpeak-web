@@ -46,7 +46,7 @@ const STATUS_TEXT: Record<ProjectBooking['status'], string> = {
 /**
  * Private payment page for an approved project: /pay/SPP-XXXXXXXXXX.
  * Step 1: the client pays the 50% advance. Step 2: after final delivery,
- * the studio marks the balance as due and the client pays it from the same link.
+ * the team marks the balance as due and the client pays it from the same link.
  */
 export function ProjectPayment() {
   const params = useParams<{ reference: string }>()
