@@ -33,6 +33,8 @@ export interface Film {
   previewSrc?: string
   poster?: string
   placeholder: boolean
+  /** 'portrait' for 9:16 reels. Defaults to 16:9. */
+  aspect?: 'landscape' | 'portrait'
   /** Filled in automatically from `videoUrl` at build time. Don't set by hand. */
   video?: VideoRef
 }
@@ -56,27 +58,29 @@ export const HERO_FILMS: Film[] = [
   { id: 'clip-08', title: '[Clip 08]', category: 'Festival Offer', description: '', placeholder: true },
 ]
 
-/** "Selected Work" section. The first item is shown large. */
+/**
+ * "Selected Work" reels wall: 9:16 vertical films in columns that scroll
+ * up and down. Add as many as you like (8–12 looks best). YouTube Shorts and
+ * vertical Vimeo links both work — paste them into `videoUrl`.
+ */
+const reelPlaceholder = (n: number, category: string): Film => ({
+  id: `reel-${String(n).padStart(2, '0')}`,
+  title: `[Reel ${String(n).padStart(2, '0')}]`,
+  category,
+  description: '',
+  aspect: 'portrait',
+  placeholder: true,
+})
+
 export const SELECTED_WORK: Film[] = [
-  {
-    id: 'work-01',
-    title: '[Project Title 01]',
-    category: '[Brand Category]',
-    description: '[One-line description of the film and the brand idea behind it.]',
-    placeholder: true,
-  },
-  {
-    id: 'work-02',
-    title: '[Project Title 02]',
-    category: '[Brand Category]',
-    description: '[Short description of the advertising film.]',
-    placeholder: true,
-  },
-  {
-    id: 'work-03',
-    title: '[Project Title 03]',
-    category: '[Brand Category]',
-    description: '[Short description of the advertising film.]',
-    placeholder: true,
-  },
+  reelPlaceholder(1, 'Jewellery'),
+  reelPlaceholder(2, 'Restaurant'),
+  reelPlaceholder(3, 'Real Estate'),
+  reelPlaceholder(4, 'Fashion'),
+  reelPlaceholder(5, 'Skincare'),
+  reelPlaceholder(6, 'Automobile'),
+  reelPlaceholder(7, 'Education'),
+  reelPlaceholder(8, 'Festival Offer'),
+  reelPlaceholder(9, 'Bakery'),
+  reelPlaceholder(10, 'Fitness'),
 ]

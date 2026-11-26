@@ -16,6 +16,8 @@ interface Props {
  */
 export function VideoLightbox({ film, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
+  const portrait = film?.aspect === 'portrait'
+  const frame = portrait ? 'aspect-[9/16]' : 'aspect-video'
 
   useEffect(() => {
     const dialog = ref.current
@@ -30,7 +32,9 @@ export function VideoLightbox({ film, onClose }: Props) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={film ? `${film.title} — ${film.category}` : 'Film player'}
-      className="m-auto w-[min(960px,calc(100vw-32px))] max-w-none bg-transparent p-0 text-cream backdrop:bg-espresso/95"
+      className={`m-auto max-w-none bg-transparent p-0 text-cream backdrop:bg-espresso/95 ${
+        portrait ? 'w-[min(calc((100dvh-120px)*9/16),calc(100vw-32px))]' : 'w-[min(960px,calc(100vw-32px))]'
+      }`}
     >
       {film && (
         <div className="flex flex-col gap-4">
@@ -49,7 +53,7 @@ export function VideoLightbox({ film, onClose }: Props) {
             </button>
           </div>
           {film.video ? (
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-espresso">
+            <div className={`relative ${frame} w-full overflow-hidden rounded-2xl bg-espresso`}>
               <iframe
                 key={embedUrl(film.video)}
                 src={embedUrl(film.video)}
@@ -69,10 +73,10 @@ export function VideoLightbox({ film, onClose }: Props) {
               autoPlay
               playsInline
               preload="metadata"
-              className="aspect-video w-full rounded-2xl bg-espresso"
+              className={`${frame} w-full rounded-2xl bg-espresso`}
             />
           ) : (
-            <div className="tone-2 flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-cream/20">
+            <div className={`tone-2 flex ${frame} w-full flex-col items-center justify-center gap-3 rounded-2xl border border-cream/20`}>
               <span className="flex h-18 w-18 items-center justify-center rounded-full bg-cream text-espresso">
                 <Play size={22} />
               </span>

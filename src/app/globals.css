@@ -71,6 +71,13 @@
 .film-wall:hover .film-track,
 .film-wall:focus-within .film-track { animation-play-state: paused; }
 @keyframes film-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes film-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+/* Selected Work reels wall: columns alternate up and down. */
+.reel-track { animation: film-up 80s linear infinite; }
+.reel-track.reel-down { animation-name: film-down; }
+.film-wall:hover .reel-track,
+.film-wall:focus-within .reel-track { animation-play-state: paused; }
 
 /* Placeholder poster tones, built only from the two brand colours. */
 .tone-1 { background: radial-gradient(ellipse 70% 90% at 28% 30%, rgb(251 244 233 / 0.24), rgb(251 244 233 / 0.03) 70%), var(--color-espresso); }
@@ -80,5 +87,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .film-track { animation: none; }
+  .film-track, .reel-track { animation: none; }
 }

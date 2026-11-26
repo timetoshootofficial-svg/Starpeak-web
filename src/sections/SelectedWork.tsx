@@ -1,50 +1,66 @@
-import { SELECTED_WORK } from '@/config/portfolio'
+import { SELECTED_WORK, type Film } from '@/config/portfolio'
 import { resolveFilms } from '@/lib/server/films'
 import { FilmCard } from '@/components/FilmCard'
 
+/** Seconds for one full loop of each column. Different speeds keep the wall from feeling mechanical. */
+const SPEEDS = [70, 85, 75, 90]
+
+/** Shown columns per screen size: 2 on phones, 3 on tablets and small laptops, 4 on desktops. */
+const COLUMN_VISIBILITY = ['', '', 'hidden sm:block', 'hidden lg:block']
+
+/**
+ * Every column holds every reel, starting at a different point, so no reel is
+ * hidden on smaller screens. The list is repeated until it is tall enough,
+ * then doubled so the CSS loop (translate -50%) is seamless.
+ */
+function columnFilms(films: Film[], column: number): Film[] {
+  if (films.length === 0) return []
+  const offset = Math.round((column * films.length) / SPEEDS.length)
+  let rotated = [...films.slice(offset), ...films.slice(0, offset)]
+  while (rotated.length < 4) rotated = [...rotated, ...rotated]
+  return rotated
+}
+
 export async function SelectedWork() {
   const films = await resolveFilms(SELECTED_WORK)
-  const [featured, ...rest] = films
   const hasPlaceholders = films.some((f) => f.placeholder)
   return (
-    <section id="work" aria-labelledby="work-title" className="rounded-[32px] bg-espresso py-18 text-cream sm:rounded-[50px] sm:py-28">
-      <div className="container-page flex flex-col gap-14">
+    <section id="work" aria-labelledby="work-title" className="overflow-hidden rounded-[32px] bg-espresso py-18 text-cream sm:rounded-[50px] sm:py-28">
+      <div className="container-page flex flex-col gap-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-4">
             <p className="eyebrow text-cream/70">AI Ad Films</p>
             <h2 id="work-title" className="heading-xl">Selected Work</h2>
           </div>
-          {hasPlaceholders && (
-            <p className="max-w-[320px] text-sm text-cream/70">Placeholder projects, to be replaced with portfolio films.</p>
-          )}
+          <p className="max-w-[340px] text-sm text-cream/70">
+            {hasPlaceholders
+              ? 'Placeholder reels, to be replaced with portfolio films. Tap any reel to play.'
+              : 'Tap any reel to play it with sound.'}
+          </p>
         </div>
 
-        {featured && (
-          <article className="flex flex-col gap-5">
-            <div className="[&>button]:aspect-[21/9]">
-              <FilmCard film={featured} index={0} size="lg" />
-            </div>
-            <div className="flex flex-wrap justify-between gap-x-10 gap-y-3">
-              <div>
-                <p className="mb-1.5 text-xs uppercase tracking-[0.18em] text-cream/70">{featured.category}</p>
-                <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.03em]">{featured.title}</h3>
+        <div className="film-wall relative grid h-[560px] grid-cols-2 gap-3 overflow-hidden sm:h-[640px] sm:gap-4 sm:grid-cols-3 lg:h-[720px] lg:grid-cols-4">
+          {SPEEDS.map((speed, col) => {
+            const list = columnFilms(films, col)
+            return (
+              <div key={col} className={`min-w-0 ${COLUMN_VISIBILITY[col]}`}>
+                <div
+                  className={`reel-track flex flex-col gap-3 pb-3 sm:gap-4 sm:pb-4 ${col % 2 === 1 ? 'reel-down' : ''}`}
+                  style={{ animationDuration: `${speed}s` }}
+                >
+                  {[...list, ...list].map((film, i) => (
+                    <FilmCard
+                      key={`${col}-${film.id}-${i}`}
+                      film={film}
+                      index={i + col}
+                      // Only the first copy in the first column is announced/focusable; the rest repeat it.
+                      decorative={col > 0 || i >= list.length}
+                    />
+                  ))}
+                </div>
               </div>
-              <p className="max-w-[420px] text-[15px] text-cream/75">{featured.description}</p>
-            </div>
-          </article>
-        )}
-
-        <div className="grid gap-10 md:grid-cols-2">
-          {rest.map((film, i) => (
-            <article key={film.id} className="flex flex-col gap-4">
-              <FilmCard film={film} index={i + 1} size="lg" />
-              <div>
-                <p className="mb-1.5 text-xs uppercase tracking-[0.18em] text-cream/70">{film.category}</p>
-                <h3 className="mb-2 font-display text-[22px] font-semibold leading-tight tracking-[-0.03em]">{film.title}</h3>
-                <p className="text-[15px] text-cream/75">{film.description}</p>
-              </div>
-            </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
