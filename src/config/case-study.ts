@@ -26,13 +26,15 @@ export const CASE_STUDY = {
 
   proof: {
     /** Path under /public, e.g. '/case-study/instagram-insights.png'. Empty = placeholder. */
-    image: '',
-    imageAlt: 'Instagram insights for the film, showing views and reach',
+    image: '/case-study/instagram-insights.jpg',
+    imageAlt: 'Instagram Reel insights for the film: 353,958 views, 320,258 viewers, 48.6K likes, 1.2K shares and 2.9K saves',
     label: 'Instagram',
-    /** Two or three headline numbers from the insights screenshot. */
+    /** Headline numbers, copied exactly from the insights screenshot. */
     stats: [
-      { label: 'Views', value: '[Views]' },
-      { label: 'Accounts reached', value: '[Reach]' },
+      { label: 'Views', value: '353,958' },
+      { label: 'Viewers', value: '320,258' },
+      { label: 'Likes', value: '48.6K' },
+      { label: 'Shares', value: '1.2K' },
     ],
   },
 

@@ -20,7 +20,9 @@ function PhoneProof() {
   return (
     <figure className="mx-auto flex w-full max-w-[230px] flex-col gap-4">
       <div className="relative rounded-[34px] border border-cream/25 bg-espresso p-2 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)]">
-        <span aria-hidden="true" className="absolute left-1/2 top-3.5 z-10 h-1.5 w-14 -translate-x-1/2 rounded-full bg-cream/25" />
+        {!proof.image && (
+          <span aria-hidden="true" className="absolute left-1/2 top-3.5 z-10 h-1.5 w-14 -translate-x-1/2 rounded-full bg-cream/25" />
+        )}
         <div className="relative aspect-[9/16] overflow-hidden rounded-[26px] bg-cream/5">
           {proof.image ? (
             <img src={proof.image} alt={proof.imageAlt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
