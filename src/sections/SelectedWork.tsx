@@ -6,9 +6,9 @@ import { FlowArrow } from '@/components/FlowArrow'
 import { Reveal } from '@/components/Reveal'
 import { RunningCounter } from '@/components/RunningCounter'
 
-function TrendUp() {
+function TrendUp({ size = 28 }: { size?: number }) {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M3 17l6-6 4 4 8-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M15 7h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -50,16 +50,18 @@ function PhoneProof() {
 function LeadsCard() {
   const { leads } = CASE_STUDY
   return (
-    <div className="mx-auto flex w-full max-w-[260px] flex-col gap-4 rounded-3xl bg-cream p-6 text-espresso">
-      <span className="lead-pulse flex h-12 w-12 items-center justify-center rounded-full bg-espresso text-cream">
-        <TrendUp />
-      </span>
-      <p className="eyebrow text-espresso/70">{leads.label}</p>
-      <p className="font-display text-[56px] font-semibold leading-none tracking-[-0.03em]">
+    <div className="mx-auto flex w-fit min-w-[190px] flex-col items-center gap-3 rounded-3xl bg-cream px-7 py-6 text-center text-espresso">
+      <div className="flex items-center gap-2.5">
+        <span className="lead-pulse flex h-9 w-9 items-center justify-center rounded-full bg-espresso text-cream">
+          <TrendUp size={20} />
+        </span>
+        <p className="eyebrow text-espresso/75">{leads.label}</p>
+      </div>
+      <p className="font-display text-[64px] font-semibold leading-[0.9] tracking-[-0.04em]">
         <RunningCounter max={leads.counterMax} stepMs={leads.counterStepMs} />
         <span className="sr-only">Leads keep coming in</span>
       </p>
-      <p className="text-[15px] text-espresso/85">{leads.detail}</p>
+      <p className="whitespace-nowrap text-sm text-espresso/80">{leads.detail}</p>
       {leads.period && <p className="text-xs text-espresso/70">{leads.period}</p>}
     </div>
   )
