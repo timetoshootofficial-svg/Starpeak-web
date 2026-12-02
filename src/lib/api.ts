@@ -43,20 +43,3 @@ export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, data: unknown) => request<T>(path, { method: 'POST', body: JSON.stringify(data) }),
 }
-
-/** Response types shared with the serverless functions. */
-export interface OrderResponse {
-  keyId: string
-  orderId: string
-  amountPaise: number
-  currency: 'INR'
-  reference: string
-}
-
-export interface ConsultationConfirmation {
-  reference: string
-  date: string
-  time: string
-  status: 'confirmed' | 'needs_attention'
-  emailSent: boolean
-}

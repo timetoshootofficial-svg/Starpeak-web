@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode
 }
 
-/** Shared frame for the Privacy Policy, Refund Policy and Terms pages. */
+/** Shared frame for the Privacy Policy and Terms pages. */
 export function LegalLayout({ title, intro, children }: Props) {
   return (
     <main id="main" className="container-page py-16 sm:py-24">

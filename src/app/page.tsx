@@ -5,7 +5,6 @@ import { WhyAi } from '@/sections/WhyAi'
 import { SelectedWork } from '@/sections/SelectedWork'
 import { Services } from '@/sections/Services'
 import { Pricing } from '@/sections/Pricing'
-import { Consultation } from '@/sections/Consultation'
 import { About } from '@/sections/About'
 import { Contact } from '@/sections/Contact'
 import { SITE } from '@/config/site'
@@ -39,9 +38,8 @@ export default function HomePage() {
       </FilmPlayerProvider>
       <Services />
       <Pricing />
-      <Consultation />
       <About />
-      {/* The inquiry form reads ?package= from the URL, which needs a Suspense boundary. */}
+      {/* The consultation form reads ?package= from the URL, which needs a Suspense boundary. */}
       <Suspense>
         <Contact />
       </Suspense>

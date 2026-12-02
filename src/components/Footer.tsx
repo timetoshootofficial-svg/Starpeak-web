@@ -32,7 +32,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-cream/15 pt-6 text-[13px] text-cream/70">
           <span>© {SITE.year} {SITE.name}. All rights reserved.</span>
-          <span>Prices in INR · Payments by Razorpay</span>
+          <span>Prices in INR</span>
         </div>
       </div>
     </footer>

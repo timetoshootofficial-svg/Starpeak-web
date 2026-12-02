@@ -1,6 +1,4 @@
 import { PACKAGES } from './config/packages'
-import { CONSULTATION } from './config/consultation'
-import { isValidDateString } from './slots'
 
 export type FieldErrors = Record<string, string>
 export type Result<T> = { ok: true; data: T } | { ok: false; errors: FieldErrors }
@@ -40,41 +38,6 @@ function checkText(v: string, errors: FieldErrors, field: string, label: string,
   else if (v.length > max) errors[field] = `Please keep this under ${max} characters.`
 }
 
-export interface ConsultationInput {
-  name: string
-  email: string
-  phone: string
-  brandName: string
-  date: string
-  time: string
-  brief: string
-  acceptedPolicies: boolean
-}
-
-export function validateConsultation(raw: Record<string, unknown>): Result<ConsultationInput> {
-  const errors: FieldErrors = {}
-  const data: ConsultationInput = {
-    name: str(raw.name),
-    email: str(raw.email).toLowerCase(),
-    phone: normalisePhone(str(raw.phone)),
-    brandName: str(raw.brandName),
-    date: str(raw.date),
-    time: str(raw.time),
-    brief: str(raw.brief),
-    acceptedPolicies: raw.acceptedPolicies === true,
-  }
-  checkName(data.name, errors)
-  checkEmail(data.email, errors)
-  checkPhone(data.phone, errors)
-  if (data.brandName.length < 1) errors.brandName = 'Please enter your brand name.'
-  else if (data.brandName.length > 120) errors.brandName = 'Please keep this under 120 characters.'
-  if (!isValidDateString(data.date)) errors.date = 'Please choose a date.'
-  if (!(CONSULTATION.timeSlots as readonly string[]).includes(data.time)) errors.time = 'Please choose a time.'
-  checkText(data.brief, errors, 'brief', 'description', 10, 1500)
-  if (!data.acceptedPolicies) errors.acceptedPolicies = 'Please confirm you have read the policies.'
-  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, data }
-}
-
 export interface ProjectInquiryInput {
   name: string
   companyName: string
@@ -109,6 +72,3 @@ export function validateProjectInquiry(raw: Record<string, unknown>): Result<Pro
     errors.preferredTimeline = 'Please choose a timeline.'
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, data }
 }
-
-/** Booking references: prefix + 10 characters from an unambiguous alphabet. */
-export const REFERENCE_RE = /^SP[CP]-[A-HJ-NP-Z2-9]{10}$/

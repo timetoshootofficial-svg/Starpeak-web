@@ -18,9 +18,15 @@ export const SITE = {
     instagramHandle: '[@yourhandle]',
     /** Full Instagram URL. Leave empty to show the handle as plain text. */
     instagramUrl: '',
+    /**
+     * WhatsApp number with country code, digits only, e.g. '919876543210'.
+     * The consultation form opens a WhatsApp chat with this number.
+     * Leave empty until you have it: the form still saves the enquiry.
+     */
+    whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
   },
 
-  /** Used on the Privacy Policy, Refund Policy and Terms pages. */
+  /** Used on the Privacy Policy and Terms pages. */
   legal: {
     entityName: '[Legal business name]',
     address: '[Registered business address]',
@@ -40,11 +46,17 @@ export const NAV_LINKS = [
 
 export const LEGAL_LINKS = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: 'Refund Policy', href: '/refund-policy' },
   { label: 'Terms & Conditions', href: '/terms' },
 ] as const
 
 /** True while a value still holds a [placeholder]. */
 export function isPlaceholder(value: string): boolean {
   return value.startsWith('[') && value.endsWith(']')
+}
+
+/** A wa.me link that opens a chat with STARPEAK, optionally with a pre-filled message. */
+export function whatsappLink(message = ''): string {
+  const n = SITE.contact.whatsappNumber
+  if (!n) return ''
+  return `https://wa.me/${n}${message ? `?text=${encodeURIComponent(message)}` : ''}`
 }

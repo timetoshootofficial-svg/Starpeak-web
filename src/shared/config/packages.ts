@@ -2,11 +2,7 @@
  * Advertising film packages.
  *
  * Edit names, prices, durations and deliverables here. The site's pricing
- * cards, the project inquiry form and the server-side payment checks all read
- * from this file. Prices are in Indian Rupees (whole rupees).
- *
- * If you change a price, also update the `package_price` check constraint in
- * supabase/migrations so the database accepts the new amount.
+ * cards and the consultation form read from this file. Prices are in Indian Rupees (whole rupees).
  */
 
 export type PackageId = 'starter' | 'brand-story' | 'brand-growth'

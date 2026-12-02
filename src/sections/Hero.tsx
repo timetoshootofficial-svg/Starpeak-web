@@ -3,7 +3,6 @@ import { HERO_FILMS } from '@/config/portfolio'
 import { resolveFilms } from '@/lib/server/films'
 import { PROCESS } from '@/config/services'
 import { SITE } from '@/config/site'
-import { CONSULTATION } from '@/shared/config/consultation'
 import { FilmCard } from '@/components/FilmCard'
 import { ArrowRight, Star } from '@/components/Icons'
 
@@ -34,8 +33,8 @@ export async function Hero() {
             </div>
             <p className="-mt-2 text-sm text-cream/75">
               Not sure yet?{' '}
-              <Link href="/#consultation" className="font-medium text-cream underline-offset-4 hover:underline">
-                Book a ₹{CONSULTATION.feeInr} consultation →
+              <Link href="/#contact" className="font-medium text-cream underline-offset-4 hover:underline">
+                Book a free consultation →
               </Link>
             </p>
             <ol aria-label="How we work" className="mt-2 grid grid-cols-3 gap-4 border-t border-cream/15 pt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">

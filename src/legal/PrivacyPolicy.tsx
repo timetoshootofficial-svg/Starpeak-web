@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import { LegalLayout } from '@/components/LegalLayout'
 import { SITE } from '@/config/site'
-import { CONSULTATION } from '@/shared/config/consultation'
-import { formatInr } from '@/shared/config/packages'
 
 export function PrivacyPolicy() {
   return (
@@ -28,44 +26,27 @@ export function PrivacyPolicy() {
         </li>
         <li>
           <strong>Project and consultation details:</strong> what you tell us about your brand,
-          project, goals, budget or preferred package, and the date and time you choose for a
-          consultation.
-        </li>
-        <li>
-          <strong>Payment-related information:</strong> Razorpay order IDs, payment IDs, the amount
-          and the payment status (for example, paid or failed).
+          project, goals, preferred package and timeline.
         </li>
         <li>
           <strong>Technical data:</strong> standard server logs kept by our hosting provider, such as
           IP address, browser type and the time of a request.
         </li>
       </ul>
-      <p>
-        <strong>We do not collect or store your card, UPI or bank account details.</strong> These are
-        entered directly into Razorpay&apos;s secure checkout and handled by Razorpay, not by us.
-      </p>
 
-      <h3>Consultation bookings</h3>
+      <h3>Free consultation form</h3>
       <p>
-        When you book a paid consultation ({formatInr(CONSULTATION.feeInr)}), we collect your name,
-        email, phone number, brand name, a short description of what you would like to discuss, your
-        chosen date and time slot, and the payment reference and status returned by Razorpay.
-      </p>
-
-      <h3>Project inquiries</h3>
-      <p>
-        When you submit a project inquiry, we collect your contact details, brand or company name,
-        the package you are interested in and the project details you provide. Submitting an inquiry
-        does not create a booking or a payment obligation. If you later go ahead with a project, we
-        also keep the payment references linked to that project.
+        When you fill in the consultation form, we keep a copy of your name, email, WhatsApp number,
+        brand name, preferred package and timeline, and the project details you provide. The form
+        then opens WhatsApp with these details typed into a message to us. The message is sent only
+        when you press send in WhatsApp. Submitting the form does not create a booking.
       </p>
 
       <h2>3. How we use your information</h2>
       <ul>
-        <li>To confirm, schedule and hold your consultation.</li>
-        <li>To respond to your project inquiry and prepare a scope, quote and timeline.</li>
-        <li>To process and verify payments, and to handle payment problems.</li>
-        <li>To send you confirmations and messages about your booking or project.</li>
+        <li>To respond to your consultation request and talk with you about your project.</li>
+        <li>To prepare a scope, quote and timeline if you would like to go ahead.</li>
+        <li>To send you messages about your consultation or project, by WhatsApp, phone or email.</li>
         <li>To keep business, tax and accounting records.</li>
         <li>To keep the website secure and prevent misuse.</li>
       </ul>
@@ -76,23 +57,23 @@ export function PrivacyPolicy() {
       <h2>4. Service providers we use</h2>
       <h3>Data storage</h3>
       <p>
-        Booking and inquiry records are stored in a database hosted by Supabase. Access is limited to
+        Consultation requests are stored in a database hosted by Supabase. Access is limited to
         us and to the systems that run this website.
       </p>
 
-      <h3>Payments</h3>
+      <h3>WhatsApp</h3>
       <p>
-        Payments are processed by Razorpay. When you pay, Razorpay collects and processes your
-        payment details under its own terms and privacy policy, which you can read at{' '}
-        <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener noreferrer">
-          razorpay.com/privacy
+        When you continue the conversation on WhatsApp, your messages are handled by WhatsApp (Meta)
+        under its own terms and privacy policy, which you can read at{' '}
+        <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+          whatsapp.com/legal/privacy-policy
         </a>
-        . We receive only the order ID, payment ID, amount and status.
+        .
       </p>
 
       <h3>Email</h3>
       <p>
-        If configured, confirmation emails are sent through an email delivery provider. That provider
+        If configured, notification emails are sent through an email delivery provider. That provider
         receives only what is needed to deliver the message, such as your name, email address and the
         content of the email.
       </p>
@@ -112,30 +93,27 @@ export function PrivacyPolicy() {
 
       <h2>5. Cookies</h2>
       <p>
-        We do not set any cookies of our own. When you open the Razorpay checkout to make a payment,
-        Razorpay may set cookies that are needed for the payment to work securely. Those cookies are
-        controlled by Razorpay.
+        We do not set any cookies of our own.
       </p>
 
       <h2>6. How long we keep your information</h2>
       <ul>
         <li>
-          Consultation and project inquiry records: for [retention period] after our last contact
-          with you, unless you ask us to delete them sooner.
+          Consultation requests: for [retention period] after our last contact with you, unless you
+          ask us to delete them sooner.
         </li>
         <li>
-          Records of paid consultations and projects: for as long as required by law for tax and
-          accounting purposes.
+          Records of confirmed projects: for as long as required by law for tax and accounting
+          purposes.
         </li>
-        <li>Unpaid or abandoned booking attempts: for [retention period].</li>
       </ul>
       <p>When information is no longer needed, we delete it or anonymise it.</p>
 
       <h2>7. How we protect your information</h2>
       <p>
         We take reasonable technical and organisational measures to protect your information,
-        including encrypted connections (HTTPS), restricted access to our database and keeping
-        payment details with Razorpay rather than on our systems. However, no website or online
+        including encrypted connections (HTTPS), and restricted access to our
+        database. However, no website or online
         service can be guaranteed to be completely secure.
       </p>
 
@@ -170,7 +148,6 @@ export function PrivacyPolicy() {
       <p>
         We may update this policy from time to time. The &quot;Last updated&quot; date at the top of
         this page shows when it was last changed. Please also read our{' '}
-        <Link href="/refund-policy">Refund Policy</Link> and{' '}
         <Link href="/terms">Terms &amp; Conditions</Link>.
       </p>
 
@@ -179,7 +156,7 @@ export function PrivacyPolicy() {
         For privacy requests or questions about this policy, email{' '}
         <a href={`mailto:${SITE.legal.privacyEmail}`}>{SITE.legal.privacyEmail}</a>. For anything
         else, email <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a> or use the{' '}
-        <Link href="/#contact">contact section</Link> of our website.
+        <Link href="/#contact">consultation form</Link> on our website.
       </p>
       <p>
         {SITE.legal.entityName}
