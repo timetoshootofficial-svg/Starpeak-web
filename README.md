@@ -89,7 +89,7 @@ Create a [Resend](https://resend.com) account, verify your domain, then set `RES
 1. Import the GitHub repository in Vercel. Framework preset: **Next.js** (detected automatically); leave build settings as default.
 2. Add every variable from `.env.example` under **Settings → Environment Variables** (Production, plus Preview if you want).
 3. Deploy, then add your domain and update:
-   - `NEXT_PUBLIC_SITE_URL` and `SITE_URL` → `https://your-domain`, then redeploy (sitemap, robots and share links use it).
+   - The site URL defaults to `https://www.starpeakmedia.com` (src/config/site.ts). Set `NEXT_PUBLIC_SITE_URL` only to override it.
    - The Razorpay webhook URL.
 
 ---
