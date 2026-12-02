@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { FilmPlayerProvider } from '@/components/FilmPlayer'
 import { Hero } from '@/sections/Hero'
 import { WhyAi } from '@/sections/WhyAi'
@@ -39,10 +38,7 @@ export default function HomePage() {
       <Services />
       <Pricing />
       <About />
-      {/* The consultation form reads ?package= from the URL, which needs a Suspense boundary. */}
-      <Suspense>
-        <Contact />
-      </Suspense>
+      <Contact />
     </main>
   )
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Sora } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { HashScroll } from '@/components/HashScroll'
 import { SITE } from '@/config/site'
 import './globals.css'
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${inter.variable} ${sora.variable}`}>
       <body>
+        <HashScroll />
         <Header />
         {children}
         <Footer />

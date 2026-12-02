@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { Suspense, useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { getPackage } from '@/shared/config/packages'
@@ -44,8 +44,21 @@ function whatsappMessage(d: ProjectInquiryInput, reference: string | null): stri
   ].join('\n')
 }
 
-export function Contact() {
+/**
+ * Reads ?package= from the URL (set by the pricing cards) and pre-selects it.
+ * Kept in its own small component behind Suspense, so the rest of the section
+ * is rendered on the server and links to /#contact always find it.
+ */
+function PackageFromUrl({ onPackage }: { onPackage: (name: string) => void }) {
   const params = useSearchParams()
+  useEffect(() => {
+    const pkg = getPackage(params?.get('package') || '')
+    if (pkg) onPackage(pkg.name)
+  }, [params, onPackage])
+  return null
+}
+
+export function Contact() {
   const [fields, setFields] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -55,11 +68,7 @@ export function Contact() {
 
   const hasWhatsApp = !!SITE.contact.whatsappNumber
 
-  // Pre-select the package when someone arrives from a pricing card.
-  useEffect(() => {
-    const pkg = getPackage(params?.get('package') || '')
-    if (pkg) setFields((f) => ({ ...f, selectedPackage: pkg.name }))
-  }, [params])
+  const [pickPackage] = useState(() => (name: string) => setFields((f) => ({ ...f, selectedPackage: name })))
 
   const set = (key: keyof typeof EMPTY) => (e: { target: { value: string } }) =>
     setFields((f) => ({ ...f, [key]: e.target.value }))
@@ -107,7 +116,10 @@ export function Contact() {
   const chatUrl = whatsappLink()
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 pb-20 sm:pb-34">
+    <section id="contact" aria-labelledby="contact-title" className="pb-20 sm:pb-34">
+      <Suspense fallback={null}>
+        <PackageFromUrl onPackage={pickPackage} />
+      </Suspense>
       <div className="container-page flex flex-col gap-14 border-t border-espresso/15 pt-16 sm:pt-24 lg:flex-row lg:gap-20">
         <div className="flex flex-col gap-6 lg:max-w-[420px] lg:flex-[1_1_300px]">
           <p className="eyebrow text-espresso/70">Free Consultation</p>
