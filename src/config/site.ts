@@ -14,16 +14,15 @@ export const SITE = {
 
   contact: {
     /** Shown on the site. Leave the brackets until you have a real address. */
-    email: '[hello@yourdomain.com]',
-    instagramHandle: '[@yourhandle]',
+    email: 'starpeakm@gmail.com',
+    instagramHandle: '@starpeakmedia',
     /** Full Instagram URL. Leave empty to show the handle as plain text. */
-    instagramUrl: '',
+    instagramUrl: 'https://www.instagram.com/starpeakmedia',
     /**
      * WhatsApp number with country code, digits only, e.g. '919876543210'.
      * The consultation form opens a WhatsApp chat with this number.
-     * Leave empty until you have it: the form still saves the enquiry.
      */
-    whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
+    whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917448326503').replace(/\D/g, ''),
   },
 
   /** Used on the Privacy Policy and Terms pages. */
@@ -31,7 +30,7 @@ export const SITE = {
     entityName: '[Legal business name]',
     address: '[Registered business address]',
     jurisdiction: '[City], India',
-    privacyEmail: '[privacy@yourdomain.com]',
+    privacyEmail: 'starpeakm@gmail.com',
     lastUpdated: '26 November 2026',
   },
 } as const
