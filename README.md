@@ -13,7 +13,8 @@ There are no online payments on the site. Prices are shown as a guide; scope and
 | Path | What it is |
 | --- | --- |
 | `src/config/site.ts` | Brand name, contact email, Instagram, **WhatsApp number**, legal entity details, navigation. **Replace every `[placeholder]`.** |
-| `src/config/portfolio.ts` | Hero film-wall clips. |
+| `src/app/admin/*` | The admin dashboard at `/admin`: leads and hero films. |
+| `src/config/portfolio.ts` | Fallback hero clips, used only until the `hero_films` table exists. |
 | `src/config/case-study.ts` | "From Film to Leads" case study. |
 | `src/config/services.ts` | Services list, "Why AI" points, hero process steps. |
 | `src/shared/config/packages.ts` | The three film packages: names, prices, durations, deliverables. |
@@ -53,6 +54,17 @@ npm run build        # production build
 
 ---
 
+## Admin dashboard (`/admin`)
+
+Sign in at https://www.starpeakmedia.com/admin with the password set in Vercel as `ADMIN_PASSWORD` (8+ characters; changing it signs everyone out).
+
+- **Leads:** totals (all, today, last 7 days, not yet contacted) and every consultation form entry, newest first, with a WhatsApp link and a status (New, Contacted, Project agreed, Closed).
+- **Hero films:** add a Vimeo or YouTube link, switch each film **Live** or **Off**, reorder, edit the title and category, or delete. Only Live films play in the home page film wall, in this order, and changes show on the live site straight away.
+
+One-time setup: run `supabase/migrations/20261202000000_hero_films.sql` in Supabase → SQL Editor. Until then the home page keeps using `src/config/portfolio.ts`.
+
+Locally, `npm run dev` without Supabase keys shows the admin with demo data that isn't saved.
+
 ## Supabase
 
 1. Project in the Mumbai region; run `supabase/migrations/20261126000000_init.sql` in **SQL Editor** (already done for production).
@@ -76,7 +88,6 @@ Vercel is connected to this GitHub repository: pushing to `main` deploys https:/
 
 ## Before going live — checklist
 
-- [ ] Set the WhatsApp number.
 - [ ] Replace every `[placeholder]` in `src/config/site.ts` (email, Instagram, legal entity, address, jurisdiction, privacy email).
 - [ ] Fill the `[placeholders]` in `src/legal/*` and have the pages checked by a legal professional.
 - [ ] Replace the placeholder hero clips in `src/config/portfolio.ts`.

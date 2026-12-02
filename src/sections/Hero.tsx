@@ -1,13 +1,14 @@
 import Link from 'next/link'
-import { HERO_FILMS } from '@/config/portfolio'
-import { resolveFilms } from '@/lib/server/films'
+import { getHeroFilms } from '@/lib/server/hero-films'
 import { PROCESS } from '@/config/services'
 import { SITE } from '@/config/site'
 import { FilmCard } from '@/components/FilmCard'
 import { ArrowRight, Star } from '@/components/Icons'
 
 export async function Hero() {
-  const films = await resolveFilms(HERO_FILMS)
+  const films = await getHeroFilms()
+  // Repeat short lists so the column is always full while it scrolls.
+  const loop = films.length ? Array.from({ length: Math.ceil(4 / films.length) }, () => films).flat() : []
   return (
     <section id="top" aria-labelledby="hero-title" className="px-2 pt-3 sm:px-3 lg:px-4">
       <div className="overflow-hidden rounded-[24px] bg-espresso text-cream sm:rounded-[32px]">
@@ -51,11 +52,12 @@ export async function Hero() {
             </ol>
           </div>
 
-          {/* Film wall: one slow column of 16:9 films */}
+          {/* Film wall: one slow column of 16:9 films (managed in /admin) */}
+          {loop.length > 0 && (
           <div className="flex min-w-0 flex-1 flex-col gap-3.5">
             <div className="film-wall relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[600px]">
               <div className="film-track flex flex-col gap-[18px] pb-[18px]">
-                {[...films, ...films].map((film, i) => (
+                {[...loop, ...loop].map((film, i) => (
                   <FilmCard
                     key={`${film.id}-${i}`}
                     film={film}
@@ -69,6 +71,7 @@ export async function Hero() {
               <p className="text-center text-xs text-cream/70">Placeholder clips · tap any clip to play</p>
             )}
           </div>
+          )}
         </div>
       </div>
     </section>

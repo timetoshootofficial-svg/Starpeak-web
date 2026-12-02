@@ -61,3 +61,11 @@ export function embedUrl(video: VideoRef): string {
 export function youtubeThumbnail(id: string): string {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 }
+
+const VIMEO_SHARE = /^https:\/\/(www\.)?vimeo\.com\/share\/[A-Za-z0-9-]+\/?$/
+
+/** True for any YouTube or Vimeo link the site can play (including vimeo.com/share/… links). */
+export function isSupportedVideoUrl(input: string): boolean {
+  const v = input.trim()
+  return parseVideoUrl(v) !== null || VIMEO_SHARE.test(v.split('?')[0])
+}
